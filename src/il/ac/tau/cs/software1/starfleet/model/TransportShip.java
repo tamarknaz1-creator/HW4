@@ -18,7 +18,7 @@ public class TransportShip extends myAbstractSpaceship {
 	private int cargoCapacity;
 	private int passengerCapacity;
 
-	public TransportShip(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, int cargoCapacity, int passengerCapacity) {
+	public TransportShip(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers, int cargoCapacity, int passengerCapacity) {
 		super(name, commissionYear, maximalSpeed, crewMembers);
 		this.cargoCapacity = cargoCapacity;
 		this.passengerCapacity = passengerCapacity;
