@@ -1,6 +1,7 @@
 package il.ac.tau.cs.software1.starfleet.model;
 
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 public abstract class myAbstractSpaceship implements Spaceship {
@@ -44,8 +45,31 @@ public abstract class myAbstractSpaceship implements Spaceship {
         return FIRE_POWER;
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        myAbstractSpaceship other = (myAbstractSpaceship) obj;
+        return Objects.equals(name, other.name);
+    }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(name);
+    }
 
-
-
+    @Override
+    public String toString() {
+        return getClass().getSimpleName()
+                + "\n\tName=" + name
+                + "\n\tCommissionYear=" + commissionYear
+                + "\n\tMaximalSpeed=" + maximalSpeed
+                + "\n\tFirePower=" + getFirePower()
+                + "\n\tCrewMembers=" + crewMembers.size()
+                + "\n\tAnnualMaintenanceCost=" + getAnnualMaintenanceCost();
+    }
 }
