@@ -6,6 +6,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.Collections;
 import java.util.HashMap;
 
@@ -49,7 +50,7 @@ public class StarfleetManager {
 		Map<String, Integer> instanceCountMap = new HashMap<>();
 		for (Spaceship ship : fleet) {
 			String className = ship.getClass().getSimpleName();
-			instanceCountMap.put(className, instanceCountMap.getOrDefault(className, 0) + 1):
+			instanceCountMap.put(className, instanceCountMap.getOrDefault(className, 0) + 1);
 		}
 		return instanceCountMap; 
 		
@@ -61,8 +62,10 @@ public class StarfleetManager {
 	 * Returns the total annual maintenance cost of the fleet (which is the sum of maintenance costs of all the fleet's ships)
 	 */
 	public static int getTotalMaintenanceCost (Collection<Spaceship> fleet) {
-		// TODO (Question 6): implement
-		return 0;
+		return fleet.stream()
+				.mapToInt(Spaceship::getAnnualMaintenanceCost)
+				.sum();
+
 
 	}
 
@@ -71,8 +74,13 @@ public class StarfleetManager {
 	 * Returns a set containing the names of all the fleet's weapons installed on any ship
 	 */
 	public static Set<String> getFleetWeaponNames(Collection<Spaceship> fleet) {
-		// TODO (Question 7): implement
-		return null;
+		return fleet.stream()
+				.filter(myAbstractBattleship.class::isInstance)
+				.map(myAbstractBattleship.class::cast)
+				.flatMap(battleship -> battleship.getWeapons().stream())
+				.map(Weapon::getName)
+				.collect(Collectors.toSet());
+				
 
 	}
 
