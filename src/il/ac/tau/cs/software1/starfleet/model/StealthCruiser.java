@@ -29,7 +29,7 @@ public class StealthCruiser extends Fighter {
 	
 	@Override
 	public int getAnnualMaintenanceCost() {
-		return super.getAnnualMaintenanceCost() + CLOAKING_DEVICE_COST;
+		return super.getAnnualMaintenanceCost() + CLOAKING_DEVICE_COST * stealthCruiserCount;
 
 	}
 
