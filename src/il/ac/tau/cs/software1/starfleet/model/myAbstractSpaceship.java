@@ -50,11 +50,11 @@ public abstract class myAbstractSpaceship implements Spaceship {
         if (this == obj) {
             return true;
         }
-        if (obj == null || getClass() != obj.getClass()) {
+        if (!(obj instanceof Spaceship)) {
             return false;
         }
-        myAbstractSpaceship other = (myAbstractSpaceship) obj;
-        return Objects.equals(name, other.name);
+        Spaceship other = (Spaceship) obj;
+        return Objects.equals(name, other.getName());
     }
 
     @Override
