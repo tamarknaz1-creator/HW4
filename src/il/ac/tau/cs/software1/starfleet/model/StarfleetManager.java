@@ -77,7 +77,7 @@ public class StarfleetManager {
 		return fleet.stream()
 				.filter(myAbstractBattleship.class::isInstance)
 				.map(myAbstractBattleship.class::cast)
-				.flatMap(battleship -> battleship.getWeapons().stream())
+				.flatMap(battleship -> battleship.getWeapon().stream())
 				.map(Weapon::getName)
 				.collect(Collectors.toSet());
 				

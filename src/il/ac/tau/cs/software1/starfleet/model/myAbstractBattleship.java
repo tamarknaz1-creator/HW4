@@ -27,7 +27,7 @@ public abstract class myAbstractBattleship extends myAbstractSpaceship {
         return super.getFirePower() + getWeaponsFirePower();
     }
 
-    public List<Weapon> getWeapons() {
+    public List<Weapon> getWeapon() {
         return new ArrayList<>(weapons);
     }
 
