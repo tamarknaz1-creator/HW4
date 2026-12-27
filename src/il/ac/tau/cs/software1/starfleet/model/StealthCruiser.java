@@ -22,8 +22,7 @@ public class StealthCruiser extends Fighter {
 
 	// Creates a stealth cruiser with the standard weapons (see the assignment document)
 	public StealthCruiser(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers) {
-		List<Weapon> standardWeapons = List.of(new Weapon("Laser Cannons", 10, 100));
-		this(name, commissionYear, maximalSpeed, crewMembers, standardWeapons);
+		this(name, commissionYear, maximalSpeed, crewMembers, List.of(new Weapon("Laser Cannons", 10, 100)));
 	}
 
 	
